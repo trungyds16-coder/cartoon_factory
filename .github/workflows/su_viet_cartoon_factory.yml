@@ -53,14 +53,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pip-3.11-cartoon-
 
-      - name: Cache Rendered Scenes (MD5)
-        uses: actions/cache@v4
-        with:
-          path: /tmp/cartoon_scene_cache
-          key: cartoon-v7-cache-${{ inputs.episode_name }}-${{ github.run_id }}
-          restore-keys: |
-            cartoon-v7-cache-${{ inputs.episode_name }}-
-
       - name: Install system deps (FFmpeg, Cairo, fonts, rclone) & Python deps
         run: |
           PKGS=""
